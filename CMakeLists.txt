@@ -5,7 +5,7 @@ set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 set(GEODE_DISABLE_PRECOMPILED_HEADERS ON)
 set(GEODE_CODEGEN_EXTRA_ARGS "--skip-pugixml")
 
-project(MoreIcons VERSION 2.1.4)
+project(MoreIcons VERSION 3.0.1)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
 
@@ -14,7 +14,7 @@ add_library(${PROJECT_NAME} SHARED ${SOURCES})
 target_include_directories(${PROJECT_NAME} PRIVATE include)
 
 if (PROJECT_IS_TOP_LEVEL)
-    target_compile_definitions(${PROJECT_NAME} PRIVATE MORE_ICONS_EXPORTING FMT_CPP_LIB_FILESYSTEM=0)
+    target_compile_definitions(${PROJECT_NAME} PRIVATE MORE_ICONS_EXPORTING)
 endif()
 
 if (NOT DEFINED ENV{GEODE_SDK})

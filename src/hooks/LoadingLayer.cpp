@@ -28,7 +28,7 @@ class $modify(MILoadingLayer, LoadingLayer) {
         auto f = m_fields.self();
         if (f->m_iconLoadStep > 12) return LoadingLayer::loadAssets();
 
-        auto smallLabel2 = static_cast<CCLabelBMFont*>(getChildByID("geode-small-label-2"));
+        auto smallLabel2 = static_cast<Label*>(getChildByID("geode-small-label-2"));
         switch (f->m_iconLoadStep) {
             case -1:
                 if (smallLabel2) smallLabel2->setString("More Icons: Loading Packs");
