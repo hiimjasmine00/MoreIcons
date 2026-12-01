@@ -179,7 +179,7 @@ void MoreIcons::blendStreak(CCMotionStreak* streak, IconInfo* info) {
 
 CCSprite* MoreIcons::customIcon(IconInfo* info) {
     auto square = CCSprite::create(info->getIcon().c_str());
-    if (square && !square->getUserObject("geode.texture-loader/fallback")) return square;
+    if (square && !square->isUsingFallback()) return square;
 
     square = CCSprite::createWithSpriteFrameName("playerSquare_001.png");
     square->setColor({ 150, 150, 150 });

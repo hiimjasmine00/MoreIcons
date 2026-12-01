@@ -13,11 +13,27 @@
 #include <Geode/binding/ButtonSprite.hpp>
 #include <Geode/binding/GameManager.hpp>
 #include <Geode/binding/SimplePlayer.hpp>
+#include <Geode/loader/Dispatch.hpp>
 #include <Geode/loader/Mod.hpp>
 #include <MoreIcons.hpp>
 
 using namespace geode::prelude;
 using namespace std::string_literals;
+
+namespace alpha::fine_outline {
+    enum class PlayerIcon {
+        SELECTED = -1,
+        ONE,
+        TWO
+    };
+
+    GEODE_EVENT_EXPORT_CALL(ccColor3B, getColor,
+        (PlayerIcon player = PlayerIcon::SELECTED), (player), "alphalaneous.fine_outline/getColor"s);
+    GEODE_EVENT_EXPORT_CALL(void, setOutlineColor,
+        (SimplePlayer* player, const ccColor3B& color), (player, color), "alphalaneous.fine_outline/_setOutlineColorSimplePlayer"s);
+}
+
+using namespace alpha;
 
 MoreIconsPopup* MoreIconsPopup::create() {
     auto ret = new MoreIconsPopup();
@@ -50,6 +66,9 @@ bool MoreIconsPopup::init() {
         m_color1 = MoreIcons::currentColor1(IconType::Cube, m_dual);
         m_color2 = MoreIcons::currentColor2(IconType::Cube, m_dual);
         m_colorGlow = MoreIcons::currentColorGlow(IconType::Cube, m_dual);
+    }
+    if (Loader::get()->isModLoaded("mat.finest_outline")) {
+        m_outlineColor = fine_outline::getColor();
     }
     m_glow = MoreIcons::currentGlow(m_dual);
 
@@ -86,11 +105,28 @@ void MoreIconsPopup::onTrash(CCObject* sender) {
 }
 
 void MoreIconsPopup::createMenu(IconType type) {
+    std::string menuID;
+    switch (type) {
+        case IconType::Cube: menuID = "cubes-menu"s; break;
+        case IconType::Ship: menuID = "ships-menu"s; break;
+        case IconType::Ball: menuID = "balls-menu"s; break;
+        case IconType::Ufo: menuID = "ufos-menu"s; break;
+        case IconType::Wave: menuID = "waves-menu"s; break;
+        case IconType::Robot: menuID = "robots-menu"s; break;
+        case IconType::Spider: menuID = "spiders-menu"s; break;
+        case IconType::Swing: menuID = "swings-menu"s; break;
+        case IconType::Jetpack: menuID = "jetpacks-menu"s; break;
+        case IconType::DeathEffect: menuID = "death-effects-menu"s; break;
+        case IconType::Special: menuID = "trails-menu"s; break;
+        case IconType::ShipFire: menuID = "ship-fires-menu"s; break;
+        default: break;
+    }
+
     auto gamemodeMenu = CCMenu::create();
     gamemodeMenu->setPosition({ 0.0f, 0.0f });
     gamemodeMenu->setContentSize({ 70.0f, 120.0f });
     gamemodeMenu->ignoreAnchorPointForPosition(false);
-    gamemodeMenu->setID(fmt::format("{}-menu", Constants::getPluralLowercase(type)));
+    gamemodeMenu->setID(std::move(menuID));
     m_gamemodesNode->addChild(gamemodeMenu);
 
     auto background = NineSlice::create("square02_001.png", { 0.0f, 0.0f, 80.0f, 80.0f });
@@ -106,6 +142,7 @@ void MoreIconsPopup::createMenu(IconType type) {
         auto icon = SimplePlayer::create(1);
         icon->updatePlayerFrame(id, type);
         more_icons::updateSimplePlayer(icon, info);
+        fine_outline::setOutlineColor(icon, m_outlineColor);
         if (MoreIcons::customGamemodeColors) {
             icon->setColor(MoreIcons::currentColor1(type, m_dual));
             icon->setSecondColor(MoreIcons::currentColor2(type, m_dual));

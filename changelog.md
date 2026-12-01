@@ -1,7 +1,8 @@
 # More Icons Changelog
-## v3.0.0 (2026-11-25)
+## v3.0.0 (2026-12-01)
 - Ported to Geometry Dash v2.209 / Geode SDK v6.0.0
-- Switched the file system from `std::filesystem` to `asp::fs`
+- Switched the file system from `std::filesystem` to `asp::fs` by [dankmeme01](user:9735891)
+- Fixed some minor bugs from previous updates
 - Internal refactors and optimizations
 
 ## v2.1.3 (2026-04-02)

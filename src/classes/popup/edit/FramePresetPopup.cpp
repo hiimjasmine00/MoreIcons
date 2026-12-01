@@ -101,7 +101,7 @@ void loadShipFires(std::vector<arc::BlockingTaskHandle<void>>& tasks) {
     for (int i = 2; i <= count; i++) {
         for (int j = 1; j <= Defaults::getShipFireCount(i); j++) {
             tasks.push_back(rt.spawnBlocking<void>([texture = MoreIcons::getFirePath(nullptr, i, j), i, j] mutable {
-                auto res = Load::createFrames(texture, asp::fs::Path(), {}, IconType::ShipFire);
+                auto res = Load::createFrames(texture, asp::fs::PathView(), {}, IconType::ShipFire);
                 if (res.isErr()) return;
 
                 std::unique_lock lock(imageMutex2);
@@ -114,7 +114,7 @@ void loadShipFires(std::vector<arc::BlockingTaskHandle<void>>& tasks) {
         for (auto& info : *icons) {
             for (int i = 1; i <= info.getFireCount(); i++) {
                 tasks.push_back(rt.spawnBlocking<void>([texture = MoreIcons::getFirePath(&info, 0, i), info = &info, i] mutable {
-                    auto res = Load::createFrames(texture, asp::fs::Path(), {}, IconType::ShipFire);
+                    auto res = Load::createFrames(texture, asp::fs::PathView(), {}, IconType::ShipFire);
                     if (res.isErr()) return;
 
                     std::unique_lock lock(imageMutex2);

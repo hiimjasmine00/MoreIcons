@@ -631,7 +631,14 @@ CCSprite* EditIconPopup::addColorButton(int type, const char* text, std::string&
 
 void EditIconPopup::onColor(CCObject* sender) {
     auto type = sender->getTag();
-    IconColorPopup::create(type, [this, type](int index) {
+    auto initialIndex = 0;
+    switch (type) {
+        case 1: initialIndex = m_mainColor; break;
+        case 2: initialIndex = m_secondaryColor; break;
+        case 3: initialIndex = m_glowColor; break;
+        default: break;
+    }
+    IconColorPopup::create(initialIndex, [this, type](int index) {
         updateColor(type, index);
     })->show();
 }

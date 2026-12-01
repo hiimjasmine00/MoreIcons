@@ -29,6 +29,7 @@ else()
 endif()
 
 set(GEODE_NO_PUGIXML_HEADER ON)
+set(GEODE_ASP_VERSION "@1.6.5" CACHE STRING "" FORCE)
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
 CPMAddPackage("gh:zeux/pugixml@1.15")

@@ -1,6 +1,5 @@
 #include "Filesystem.hpp"
 #include <asp/fs/fs.hpp>
-#include <filesystem>
 
 using namespace geode;
 
@@ -9,10 +8,7 @@ std::string& Filesystem::getPathString(asp::fs::Path& path) {
 }
 
 Result<> Filesystem::giveAllPermissions(asp::fs::PathView path) {
-    std::error_code code;
-    std::filesystem::permissions(std::filesystem::path(path.native()), std::filesystem::perms::all, code);
-    if (code) return Err(code.message());
-    else return Ok();
+    return asp::fs::setPermissions(path, asp::fs::Permissions::All);
 }
 
 Result<> Filesystem::renameFile(asp::fs::PathView from, asp::fs::PathView to) {

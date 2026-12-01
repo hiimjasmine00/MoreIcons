@@ -186,7 +186,8 @@ void loadIcon(asp::fs::PathView path, const IconPack& pack) {
     TextureQuality quality;
     if (stem.ends_with("-uhd")) {
         stem.remove_suffix(4);
-        name = pack.id.empty() ? std::string(stem) : fmt::format("{}:{}", pack.id, stem);
+        shortName = std::string(stem);
+        name = pack.id.empty() ? shortName : fmt::format("{}:{}", pack.id, stem);
 
         if (factor < 4.0f && factor >= 2.0f) {
             if (
@@ -207,7 +208,8 @@ void loadIcon(asp::fs::PathView path, const IconPack& pack) {
     }
     else if (stem.ends_with("-hd")) {
         stem.remove_suffix(3);
-        name = pack.id.empty() ? std::string(stem) : fmt::format("{}:{}", pack.id, stem);
+        shortName = std::string(stem);
+        name = pack.id.empty() ? shortName : fmt::format("{}:{}", pack.id, stem);
 
         if (factor < 2.0f) {
             if (!asp::fs::Path(fmt::format("{}{}.plist", parent, stem)).exists()) {
@@ -220,7 +222,8 @@ void loadIcon(asp::fs::PathView path, const IconPack& pack) {
         quality = kTextureQualityMedium;
     }
     else {
-        name = pack.id.empty() ? std::string(stem) : fmt::format("{}:{}", pack.id, stem);
+        shortName = std::string(stem);
+        name = pack.id.empty() ? shortName : fmt::format("{}:{}", pack.id, stem);
 
         if (factor >= 4.0f && asp::fs::Path(fmt::format("{}{}-uhd.plist", parent, stem)).exists()) return;
         else if (factor >= 2.0f && asp::fs::Path(fmt::format("{}{}-hd.plist", parent, stem)).exists()) return;
@@ -257,20 +260,23 @@ void loadVanillaIcon(asp::fs::PathView path, const IconPack& pack) {
     if (stem.ends_with("-uhd")) {
         if (factor < 4.0f) return;
         stem.remove_suffix(4);
-        name = fmt::format("{}:{}", pack.id, stem);
+        shortName = std::string(stem);
+        name = fmt::format("{}:{}", pack.id, shortName);
         quality = kTextureQualityHigh;
     }
     else if (stem.ends_with("-hd")) {
         if (factor < 2.0f) return;
         stem.remove_suffix(3);
         if (factor >= 4.0f && asp::fs::Path(fmt::format("{}{}-uhd.png", parent, stem)).exists()) return;
-        name = fmt::format("{}:{}", pack.id, stem);
+        shortName = std::string(stem);
+        name = fmt::format("{}:{}", pack.id, shortName);
         quality = kTextureQualityMedium;
     }
     else {
         if (factor >= 4.0f && asp::fs::Path(fmt::format("{}{}-uhd.png", parent, stem)).exists()) return;
         else if (factor >= 2.0f && asp::fs::Path(fmt::format("{}{}-hd.png", parent, stem)).exists()) return;
-        name = fmt::format("{}:{}", pack.id, stem);
+        shortName = std::string(stem);
+        name = fmt::format("{}:{}", pack.id, shortName);
         quality = kTextureQualityLow;
     }
 
@@ -320,7 +326,7 @@ void loadTrail(asp::fs::PathView path, const IconPack& pack) {
 
 void loadVanillaTrail(asp::fs::PathView path, const IconPack& pack) {
     auto filename = path.filename().value_or("");
-    auto shortName = std::string(filename.string().substr(0, filename.size() - 4));
+    auto shortName = filename.string().substr(0, filename.size() - 4);
     auto name = fmt::format("{}:{}", pack.id, shortName);
 
     log::debug("Pre-loading vanilla trail {} from {}", name, pack.name);
@@ -402,20 +408,23 @@ void loadVanillaDeathEffect(asp::fs::PathView path, const IconPack& pack) {
     if (stem.ends_with("-uhd")) {
         if (factor < 4.0f) return;
         stem.remove_suffix(4);
-        name = fmt::format("{}:{}", pack.id, stem);
+        shortName = std::string(stem);
+        name = fmt::format("{}:{}", pack.id, shortName);
         quality = kTextureQualityHigh;
     }
     else if (stem.ends_with("-hd")) {
         if (factor < 2.0f) return;
         stem.remove_suffix(3);
         if (factor >= 4.0f && asp::fs::Path(fmt::format("{}{}-uhd.png", parent, stem)).exists()) return;
-        name = fmt::format("{}:{}", pack.id, stem);
+        shortName = std::string(stem);
+        name = fmt::format("{}:{}", pack.id, shortName);
         quality = kTextureQualityMedium;
     }
     else {
         if (factor >= 4.0f && asp::fs::Path(fmt::format("{}{}-uhd.png", parent, stem)).exists()) return;
         else if (factor >= 2.0f && asp::fs::Path(fmt::format("{}{}-hd.png", parent, stem)).exists()) return;
-        name = fmt::format("{}:{}", pack.id, stem);
+        shortName = std::string(stem);
+        name = fmt::format("{}:{}", pack.id, shortName);
         quality = kTextureQualityLow;
     }
 
@@ -518,7 +527,7 @@ void Icons::loadIcons(IconType type) {
         default: prefix = ""; break;
     }
     auto folder = Constants::getFolderName(type);
-    auto name = Constants::getPluralLowercase(type);
+    auto name = Constants::getSingularLowercase(type);
 
     for (auto it = packs.begin(); it != packs.end(); ++it) {
         auto& pack = *it;
@@ -536,7 +545,7 @@ void Icons::loadIcons(IconType type) {
                 if (auto res = Filesystem::giveAllPermissions(path); res.isErr()) log::error("{}: {}", path, res.unwrapErr());
             }
 
-            log::info("Pre-loading {} from {}", name, path);
+            log::info("Pre-loading {}s from {}", name, path);
 
             if (type <= IconType::Jetpack) {
                 Filesystem::iterate(path, asp::fs::FileType::RegularFile, [&pack](const asp::fs::Path& path) {
@@ -551,13 +560,13 @@ void Icons::loadIcons(IconType type) {
                 });
             }
 
-            log::info("Finished pre-loading {} from {}", name, path);
+            log::info("Finished pre-loading {}s from {}", name, path);
         }
         else if (traditionalPacks) {
             auto path = type <= IconType::Jetpack ? pack.path / "icons" : pack.path;
             if (!path.exists()) continue;
 
-            log::info("Pre-loading {} from {}", name, path);
+            log::info("Pre-loading {}s from {}", name, path);
 
             Filesystem::iterate(path, asp::fs::FileType::RegularFile, [type, &pack, prefix](const asp::fs::Path& path) {
                 auto filename = path.filename().value_or("").view();
@@ -583,7 +592,7 @@ void Icons::loadIcons(IconType type) {
                 }
             });
 
-            log::info("Finished pre-loading {} from {}", name, path);
+            log::info("Finished pre-loading {}s from {}", name, path);
         }
     }
 
@@ -641,7 +650,7 @@ CCTexture2D* Icons::createAndAddFrames(IconInfo* info) {
 
 CCSpriteFrame* Icons::getFrame(const std::string& name) {
     auto spriteFrame = Get::spriteFrameCache->spriteFrameByName(name.c_str());
-    if (!spriteFrame || spriteFrame->getTag() == 105871529) spriteFrame = nullptr;
+    if (!spriteFrame || spriteFrame->isUsingFallback()) spriteFrame = nullptr;
     return spriteFrame;
 }
 

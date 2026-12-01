@@ -24,6 +24,7 @@ bool MultiControl::init(
     if (!CCNode::init()) return false;
 
     m_onChange = std::move(onChange);
+    m_default = def;
     auto exponent = 1;
     for (int i = 0; i < decimals; i++) exponent *= 10;
 

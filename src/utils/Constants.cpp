@@ -29,24 +29,6 @@ std::string_view Constants::getSingularLowercase(IconType type) {
     }
 }
 
-std::string_view Constants::getPluralLowercase(IconType type) {
-    switch (type) {
-        case IconType::Cube: return "icons";
-        case IconType::Ship: return "ships";
-        case IconType::Ball: return "balls";
-        case IconType::Ufo: return "UFOs";
-        case IconType::Wave: return "waves";
-        case IconType::Robot: return "robots";
-        case IconType::Spider: return "spiders";
-        case IconType::Swing: return "swings";
-        case IconType::Jetpack: return "jetpacks";
-        case IconType::DeathEffect: return "death effects";
-        case IconType::Special: return "trails";
-        case IconType::ShipFire: return "ship fires";
-        default: return "";
-    }
-}
-
 std::string_view Constants::getSingularUppercase(IconType type) {
     switch (type) {
         case IconType::Cube: return "Icon";

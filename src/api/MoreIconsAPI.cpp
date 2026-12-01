@@ -10,6 +10,7 @@
 #include <Geode/binding/GJSpiderSprite.hpp>
 #include <Geode/binding/SimplePlayer.hpp>
 #include <Geode/cocos/textures/CCTextureCache.h>
+#include <Geode/loader/Dispatch.hpp>
 #include <Geode/loader/Mod.hpp>
 #define GEODE_DEFINE_EVENT_EXPORTS
 #include <MoreIcons.hpp>
@@ -553,6 +554,23 @@ void more_icons::updateIcon(IconInfo* info) {
     std::ranges::sort(frameNames);
 }
 
+namespace alpha::fine_outline {
+    GEODE_EVENT_EXPORT_CALL(void, _updateOutlinePlayerObject,
+        (PlayerObject* player), (player), "alphalaneous.fine_outline/_updateOutlinePlayerObject"s);
+    GEODE_EVENT_EXPORT_CALL(void, _updateOutlineSimplePlayer,
+        (SimplePlayer* player), (player), "alphalaneous.fine_outline/_updateOutlineSimplePlayer"s);
+
+    inline void updateOutline(PlayerObject* player) {
+        _updateOutlinePlayerObject(player);
+    }
+
+    inline void updateOutline(SimplePlayer* player) {
+        _updateOutlineSimplePlayer(player);
+    }
+}
+
+using namespace alpha;
+
 void more_icons::updateSimplePlayer(SimplePlayer* player, IconInfo* info) {
     if (!player || !info) return;
 
@@ -617,6 +635,8 @@ void more_icons::updateSimplePlayer(SimplePlayer* player, IconInfo* info) {
         detailSprite->setDisplayFrame(extraFrame);
         detailSprite->setPosition(firstCenter);
     }
+
+    fine_outline::updateOutline(player);
 }
 
 void more_icons::updateRobotSprite(GJRobotSprite* sprite, IconInfo* info) {
@@ -692,7 +712,7 @@ void more_icons::updatePlayerObject(PlayerObject* object, IconInfo* info) {
             batchNode->setTexture(robotSprite->getTexture());
             batchNode->appendChild(robotSprite);
         }
-        return;
+        return fine_outline::updateOutline(object);
     }
     else if (type == IconType::Spider) {
         if (auto spiderSprite = object->m_spiderSprite) {
@@ -702,7 +722,7 @@ void more_icons::updatePlayerObject(PlayerObject* object, IconInfo* info) {
             batchNode->setTexture(spiderSprite->getTexture());
             batchNode->appendChild(spiderSprite);
         }
-        return;
+        return fine_outline::updateOutline(object);
     }
 
     loadIcon(info, object->m_iconRequestID);
@@ -729,4 +749,6 @@ void more_icons::updatePlayerObject(PlayerObject* object, IconInfo* info) {
         detailSprite->setDisplayFrame(extraFrame);
         detailSprite->setPosition(firstCenter);
     }
+
+    fine_outline::updateOutline(object);
 }

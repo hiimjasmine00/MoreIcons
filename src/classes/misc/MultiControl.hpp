@@ -9,11 +9,7 @@ protected:
     geode::TextInput* m_input;
     cocos2d::CCLabelBMFont* m_label;
     CCMenuItemSpriteExtra* m_resetButton;
-    float m_minimum;
-    float m_maximum;
     float m_default;
-    int m_decimals;
-    int m_exponent;
 
     bool init(
         geode::Function<void(float)> onChange, const char* text, float value, float min, float max, float def, int decimals,
