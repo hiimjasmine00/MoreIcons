@@ -2,6 +2,9 @@
 #include "../utils/Get.hpp"
 #include "../utils/Icons.hpp"
 #include "../utils/Log.hpp"
+#ifdef GEODE_IS_WINDOWS
+#include <fileapi.h>
+#endif
 #include <Geode/cocos/platform/CCFileUtils.h>
 #include <Geode/loader/Dirs.hpp>
 #include <Geode/modify/GameManager.hpp>
