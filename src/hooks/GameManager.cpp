@@ -2,6 +2,7 @@
 #include "../utils/Get.hpp"
 #include "../utils/Icons.hpp"
 #include "../utils/Log.hpp"
+#include <Geode/cocos/platform/CCFileUtils.h>
 #include <Geode/loader/Dirs.hpp>
 #include <Geode/modify/GameManager.hpp>
 #include <jasmine/hook.hpp>
