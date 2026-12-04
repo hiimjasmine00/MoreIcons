@@ -22,8 +22,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    name: Deploy Documentation
+  build:
+    name: Build Documentation
     runs-on: windows-latest
 
     steps:
@@ -72,5 +72,11 @@ jobs:
         with:
           path: ./dist
 
+  deploy:
+    name: Deploy Documentation
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
       - name: Deploy Pages
         uses: actions/deploy-pages@v5

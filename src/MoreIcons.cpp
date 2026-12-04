@@ -238,7 +238,12 @@ asp::fs::Path MoreIcons::getIconPath(IconInfo* info, int id, IconType type) {
 }
 
 asp::fs::Path getFullPath(const std::string& filename) {
-    return Get::fileUtils->fullPathForFilename(filename.c_str(), false);
+    auto path = Get::fileUtils->fullPathForFilename(filename.c_str(), false);
+    #ifdef GEODE_IS_WINDOWS
+    return asp::fs::Path::fromSystemEncodingResult(path).unwrapOrDefault();
+    #else
+    return asp::fs::Path(std::move(path));
+    #endif
 }
 
 asp::fs::Path MoreIcons::getFirePath(IconInfo* info, int id, int frame) {

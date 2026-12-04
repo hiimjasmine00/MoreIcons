@@ -5,7 +5,7 @@ set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 set(GEODE_DISABLE_PRECOMPILED_HEADERS ON)
 set(GEODE_CODEGEN_EXTRA_ARGS "--skip-pugixml")
 
-project(MoreIcons VERSION 3.0.1)
+project(MoreIcons VERSION 3.0.2)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
 
@@ -24,7 +24,7 @@ else()
 endif()
 
 set(GEODE_NO_PUGIXML_HEADER ON)
-set(GEODE_ASP_VERSION "#d38d794" CACHE STRING "" FORCE)
+set(GEODE_ASP_VERSION "@1.6.6" CACHE STRING "" FORCE)
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
 CPMAddPackage("gh:zeux/pugixml@1.15")

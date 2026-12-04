@@ -1,4 +1,10 @@
 # More Icons Changelog
+## v3.0.2 (2026-12-04)
+- Fixed a potential bug on Windows involving non-ASCII paths
+
+## v3.0.1 (2026-12-01)
+- Fixed a bug where the mod would crash on launch on Windows ([#90](https://github.com/hiimjasmine00/MoreIcons/issues/90))
+
 ## v3.0.0 (2026-12-01)
 - Ported to Geometry Dash v2.209 / Geode SDK v6.0.0
 - Switched the file system from `std::filesystem` to `asp::fs` by [dankmeme01](user:9735891)
